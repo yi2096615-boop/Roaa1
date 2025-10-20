@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة احتفالية - أجواء حقيقية 🎉</title>
+    <style>
+        :root {
+            --candle-color: #ffffff;
+            --flame-color: #ffaa00;
+            --message-color: #e63946;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #1a1a2e; /* خلفية داكنة تناسب الاحتفالات */
+            color: var(--candle-color);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* حاوية الشمعة والرسالة */
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ستايل الشمعة (محدث) */
+        .candle-container {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+            margin-bottom: 20px;
+        }
+
+        .candle-body {
+            width: 60px;
+            height: 150px;
+            background: linear-gradient(to top, var(--candle-color), #f0f0f0);
+            border-radius: 5px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .wick {
+            width: 3px;
+            height: 10px;
+            background-color: #333;
+            margin: 0 auto;
+        }
+
+        /* ستايل الشعلة (أكثر واقعية) */
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: var(--flame-color);
+            border-radius: 50%;
+            margin: -5px auto 0;
+            position: relative;
+            animation: flicker 0.1s infinite alternate;
+            box-shadow: 0 0 15px 5px #ffeb3b, 0 0 30px 10px var(--flame-color);
+            transition: opacity 0.5s ease;
+        }
+
+        /* وميض الشعلة (Flicker) */
+        @keyframes flicker {
+            0% { transform: scaleY(1); opacity: 1; }
+            100% { transform: scaleY(0.9); opacity: 0.9; }
+        }
+
+        /* حالة الشمعة المطفأة */
+        .extinguished .flame {
+            opacity: 0 !important;
+            box-shadow: none;
+        }
+
+        /* ستايل الرسالة المخفية */
+        #message {
+            margin-top: 30px;
+            font-size: 4em;
+            color: var(--message-color);
+            font-weight: 900;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        /* حالة الرسالة الظاهرة */
+        .show-message #message {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ستايل البالونات (CSS) */
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: #457b9d;
+            border-radius: 50%;
+            box-shadow: inset -10px -10px 0 rgba(0,0,0,0.2);
+            z-index: 5;
+            opacity: 0; /* مخفية في البداية */
+            transition: all 0.5s;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 30vh;
+            background: #f1faee;
+        }
+
+        /* مفتاح حركة البالونات */
+        @keyframes ascend {
+            0% { top: 100vh; opacity: 1; }
+            100% { top: -100px; opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <div class="candle-container" onclick="extinguishCandle()">
+            <div class="candle-body">
+                <div class="wick"></div>
+                <div class="flame" id="flame"></div>
+            </div>
+            <p style="color: #f1faee; font-size: 1.2em;">انقر لإطفاء الشمعة... 🕯️</p>
+        </div>
+
+        <p id="message">هلو! 🎉</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // دالة إنشاء البالونات
+        function createBalloons() {
+            const colors = ['#e63946', '#457b9d', '#a8dadc', '#f1faee', '#ffc300'];
+            const body = document.body;
+
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+
+                // تعيين لون وموقع عشوائي
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.left = `${Math.random() * 80 + 10}vw`; // بين 10% و 90%
+                balloon.style.opacity = '1';
+                
+                // حركة الصعود
+                const duration = Math.random() * 5 + 8; // 8s - 13s
+                const delay = Math.random() * 2; // تأخير خفيف
+                
+                balloon.style.animation = `ascend ${duration}s linear ${delay}s forwards`;
+                
+                body.appendChild(balloon);
+                
+                // إزالة البالون بعد انتهاء حركته لتنظيف الذاكرة
+                setTimeout(() => balloon.remove(), (duration + delay) * 1000);
+            }
+        }
+
+        // دالة لتفعيل تأثير الألعاب النارية وأوراق الاحتفال
+        function shootConfetti() {
+            // تأثير أوراق الاحتفال (Confetti)
+            confetti({
+                particleCount: 150,
+                spread: 120,
+                origin: { y: 0.6 }
+            });
+            
+            // محاكاة الألعاب النارية (Firework)
+            const duration = 15 * 1000; // 15 ثانية من الاحتفال
+            const animationEnd = Date.now() + duration;
+
+            (function frame() {
+                // إطلاق تأثير من اليسار
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                // إطلاق تأثير من اليمين
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < animationEnd) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // الدالة الرئيسية لإطفاء الشمعة والاحتفال
+        function extinguishCandle() {
+            const container = document.getElementById('mainContainer');
+            const flame = document.getElementById('flame');
+
+            // 1. إطفاء الشمعة
+            flame.style.opacity = '0';
+            container.classList.add('extinguished');
+
+            // 2. إظهار الرسالة
+            container.classList.add('show-message');
+
+            // 3. تفعيل أجواء الاحتفال
+            shootConfetti(); // إطلاق الألعاب النارية وأوراق الاحتفال
+            createBalloons(); // إطلاق البالونات
+
+            // إزالة تأثير النقر بعد الإطفاء لمرة واحدة
+            flame.parentElement.parentElement.onclick = null;
+        }
+    </script>
+</body>
+</html>
+
